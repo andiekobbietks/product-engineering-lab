@@ -1,0 +1,23 @@
+vocabulary,value,definition,usage_rule
+authority_class,primary_legislation,Act or statutory instrument; legal effect depends on provision and applicability,Do not label guidance as legislation.
+authority_class,government_guidance,Official guidance or framework; recommendations are not automatically law,"Record scope and whether recommendation, standard or policy."
+authority_class,government_organisational_requirement,Requirement applicable within a named government organisation or system,Record scope; do not generalise to private businesses.
+authority_class,official_register,Official public register or government search service,Capture the checked date and relevant record.
+authority_class,internal_governance_control,Control adopted by this organisation,"Label as internal policy, not government mandate."
+authority_class,technical_implementation_control,Technical method selected to support integrity or traceability,Explain limitations; hashes do not prove ownership or authorship.
+verification_status,verified_primary,Checked against primary evidence or official register,Record reviewer and date.
+verification_status,verified_secondary,Corroborated by a credible secondary source,Do not treat as official register proof.
+verification_status,unverified,Evidence has not been checked sufficiently,Do not assert ownership or clearance.
+verification_status,disputed,Conflicting evidence or active dispute exists,Escalate for review.
+ownership_status,owner_asserted_unverified,An owner is asserted but chain of title is incomplete,Do not treat as cleared.
+ownership_status,owned_verified,Ownership supported by adequate evidence reviewed by an authorised person,Record evidence and scope.
+ownership_status,third_party_owned,Owned by a third party,Record licence/permission basis for use.
+ownership_status,licensed_in,Use is permitted under an inbound licence,Link agreement and restrictions.
+ownership_status,licensed_out,Rights are licensed to another party,Link agreement and monitoring obligations.
+ownership_status,assigned_out,Ownership transferred to another party,Record executed assignment and effective date.
+ownership_status,unresolved,Ownership or entitlement is unclear,Do not distribute or commercialise pending resolution.
+access_classification,public,Approved for public release,"No personal data, trade secrets or confidential information."
+access_classification,internal,Non-public internal operational information,Access limited to authorised personnel.
+access_classification,confidential,Commercial or contractual confidential information,Store outside public repository.
+access_classification,restricted_personal_data,Contains personal data requiring controlled processing,"Use access controls, purpose limitation and retention."
+access_classification,trade_secret,Information intended to remain secret and commercially valuable,Do not publish; restrict access and document safeguards.
