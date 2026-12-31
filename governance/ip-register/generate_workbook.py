@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate the IP register workbook from canonical CSV files."""
+# Build output is intentionally committed by the repository Actions workflow.
 import argparse, csv, hashlib, sys
 from datetime import datetime, timezone
 from pathlib import Path
