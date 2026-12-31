@@ -1,0 +1,48 @@
+name: Build IP knowledge-asset workbook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "governance/ip-register/*.csv"
+      - "governance/ip-register/generate_workbook.py"
+      - "governance/ip-register/requirements.txt"
+      - ".github/workflows/ip-register-workbook.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ip-register-workbook
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: governance/ip-register/requirements.txt
+      - name: Install dependency
+        run: python -m pip install -r governance/ip-register/requirements.txt
+      - name: Validate canonical CSVs
+        run: python governance/ip-register/generate_workbook.py --check
+      - name: Generate workbook
+        run: python governance/ip-register/generate_workbook.py
+      - name: Commit workbook if changed
+        run: |
+          if git diff --quiet -- governance/ip-register/IP-Knowledge-Asset-Register.xlsx; then
+            echo "Workbook is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add governance/ip-register/IP-Knowledge-Asset-Register.xlsx
+          git commit -m "build: regenerate IP knowledge-asset workbook"
+          git push origin HEAD:main
