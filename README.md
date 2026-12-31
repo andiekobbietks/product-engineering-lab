@@ -92,6 +92,10 @@ The parameter ledger is the single source of truth for numeric CAD inputs. Each 
 
 No original Nyfasi SolidWorks, Fusion 360, STEP or IGES files are claimed to have been located. Patent drawings are not native CAD.
 
+## IP and knowledge-asset governance
+
+The repository maintains a linked IP and knowledge-asset register with canonical CSV inputs and a generated Excel workbook. Start with the [register guide](governance/ip-register/README.md), [workbook generator](governance/ip-register/generate_workbook.py), and project-local [OpenCode skill](.opencode/skills/ip-register-workbook/SKILL.md). GitHub Actions regenerates the workbook when canonical inputs change; the CSVs remain the source of truth.
+
 ## Engineering loop
 
 1. Discover evidence, requirements and constraints.
