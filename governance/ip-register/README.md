@@ -36,8 +36,9 @@ A field-to-source rationale is maintained in `field-requirements-map.csv`. Sourc
 ## Relationship model
 
 - `knowledge-assets.asset_id` is the primary key for an asset.
-- Other CSVs link to it using `asset_id`.
-- `evidence_records.evidence_id`, `agreement_id`, `right_record_id`, `contribution_id` and `ai_event_id` are stable record identifiers to be allocated when records are created.
+- `ownership-contributions.csv`, `ai-provenance.csv`, `licences-agreements.csv`, `ip-rights.csv` and `evidence-records.csv` link to assets using `asset_id`.
+- `sources.csv`, `field-requirements-map.csv` and `controlled-vocabularies.csv` are reference tables and do not use `asset_id`.
+- `evidence_id`, `agreement_id`, `right_record_id`, `contribution_id` and `ai_event_id` are stable record identifiers to be allocated when records are created.
 - `field-requirements-map.source_ids` refers to `sources.source_id`.
 
 The CSV files are the canonical structured inputs for a future XLSX workbook. Do not maintain competing hand-edited copies of the same data in multiple spreadsheets.
