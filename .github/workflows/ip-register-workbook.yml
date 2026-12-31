@@ -35,14 +35,15 @@ jobs:
         run: python governance/ip-register/generate_workbook.py --check
       - name: Generate workbook
         run: python governance/ip-register/generate_workbook.py
+      - name: Stage generated workbook
+        run: git add -f governance/ip-register/IP-Knowledge-Asset-Register.xlsx
       - name: Commit workbook if changed
         run: |
-          if git diff --quiet -- governance/ip-register/IP-Knowledge-Asset-Register.xlsx; then
+          if git diff --cached --quiet -- governance/ip-register/IP-Knowledge-Asset-Register.xlsx; then
             echo "Workbook is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add governance/ip-register/IP-Knowledge-Asset-Register.xlsx
           git commit -m "build: regenerate IP knowledge-asset workbook"
           git push origin HEAD:main
